@@ -47,16 +47,27 @@ var typed = new Typed("#typing",{
 ==============================*/
 
 const menuBtn = document.querySelector(".menu-btn");
+const menuIcon = menuBtn ? menuBtn.querySelector("i") : null;
 const navLinks = document.querySelector(".nav-links");
 
+function closeMobileMenu() {
+    navLinks.classList.remove("active");
+    if (menuIcon) {
+        menuIcon.classList.remove("fa-times");
+        menuIcon.classList.add("fa-bars");
+    }
+}
+
 menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+    const isOpen = navLinks.classList.toggle("active");
+    if (menuIcon) {
+        menuIcon.classList.toggle("fa-bars", !isOpen);
+        menuIcon.classList.toggle("fa-times", isOpen);
+    }
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-    });
+    link.addEventListener("click", closeMobileMenu);
 });
 
 
@@ -103,6 +114,7 @@ topBtn.addEventListener("click",()=>{
 const sections=document.querySelectorAll("section");
 
 const navItems=document.querySelectorAll(".nav-links a");
+const mobileNavItems=document.querySelectorAll(".mobile-nav-item");
 
 window.addEventListener("scroll",()=>{
 
@@ -111,8 +123,6 @@ window.addEventListener("scroll",()=>{
     sections.forEach(section=>{
 
         const sectionTop=section.offsetTop-150;
-
-        const sectionHeight=section.clientHeight;
 
         if(pageYOffset>=sectionTop){
 
@@ -131,6 +141,12 @@ window.addEventListener("scroll",()=>{
             link.classList.add("active");
 
         }
+
+    });
+
+    mobileNavItems.forEach(item=>{
+
+        item.classList.toggle("active", item.dataset.section === current);
 
     });
 
@@ -297,41 +313,45 @@ document.querySelectorAll(".btn").forEach(button => {
 
 });
 /*==============================
-    PROJECT CARD TILT EFFECT
+    PROJECT CARD TILT EFFECT (Desktop Pointer Only)
 ==============================*/
 
-const cards = document.querySelectorAll(".project-card");
+const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-cards.forEach(card => {
+if (isFinePointer) {
+    const cards = document.querySelectorAll(".project-card");
 
-    card.addEventListener("mousemove", (e) => {
+    cards.forEach(card => {
 
-        const rect = card.getBoundingClientRect();
+        card.addEventListener("mousemove", (e) => {
 
-        const x = e.clientX - rect.left;
+            const rect = card.getBoundingClientRect();
 
-        const y = e.clientY - rect.top;
+            const x = e.clientX - rect.left;
 
-        const rotateY = ((x / rect.width) - 0.5) * 16;
+            const y = e.clientY - rect.top;
 
-        const rotateX = ((rect.height / 2 - y) / rect.height) * 16;
+            const rotateY = ((x / rect.width) - 0.5) * 16;
 
-        card.style.transform =
-        `perspective(1000px)
-         rotateX(${rotateX}deg)
-         rotateY(${rotateY}deg)
-         translateY(-10px)`;
+            const rotateX = ((rect.height / 2 - y) / rect.height) * 16;
+
+            card.style.transform =
+            `perspective(1000px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-10px)`;
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+
+            card.style.transform =
+            "perspective(1000px) rotateX(0) rotateY(0)";
+
+        });
 
     });
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.transform =
-        "perspective(1000px) rotateX(0) rotateY(0)";
-
-    });
-
-});
+}
 
 
 /*==============================
@@ -386,24 +406,26 @@ floatingCards.forEach((card,index)=>{
 
 
 /*==============================
-    PARALLAX HERO IMAGE
+    PARALLAX HERO IMAGE (Desktop Pointer Only)
 ==============================*/
 
-window.addEventListener("mousemove",(e)=>{
+if (isFinePointer) {
+    window.addEventListener("mousemove",(e)=>{
 
-    const heroImage=document.querySelector(".hero-image");
+        const heroImage=document.querySelector(".hero-image");
 
-    if(!heroImage) return;
+        if(!heroImage) return;
 
-    const x=(window.innerWidth/2-e.clientX)/40;
+        const x=(window.innerWidth/2-e.clientX)/40;
 
-    const y=(window.innerHeight/2-e.clientY)/40;
+        const y=(window.innerHeight/2-e.clientY)/40;
 
-    heroImage.style.transform=
+        heroImage.style.transform=
 
-    `translate(${x}px,${y}px)`;
+        `translate(${x}px,${y}px)`;
 
-});
+    });
+}
 
 
 /*==============================
@@ -476,7 +498,7 @@ console.log("Portfolio Loaded Successfully 🚀");
 ==============================*/
 
 const photoCard = document.querySelector(".photo-card");
-if (photoCard) {
+if (photoCard && isFinePointer) {
     document.addEventListener("mousemove", (e) => {
         const x = (window.innerWidth / 2 - e.clientX) / 60;
         const y = (window.innerHeight / 2 - e.clientY) / 60;
