@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #090C15;
+    --bg2: #111727;
+    --card-bg: rgba(17, 23, 39, 0.85);
+    --primary: #D4AF37;
+    --secondary: #A855F7;
+    --accent: #38BDF8;
+    --text: #F8FAFC;
+    --paragraph: #94A3B8;
+    --border: rgba(255, 255, 255, 0.08);
+    --gold-gradient: linear-gradient(135deg, #D4AF37, #F5C76E);
+  }
+
+  body.light {
+    --bg: #F7F9FC;
+    --bg2: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --primary: #B8860B;
+    --secondary: #7C3AED;
+    --accent: #0284C7;
+    --text: #1E293B;
+    --paragraph: #475569;
+    --border: rgba(15, 23, 42, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Subtle GPU-safe reveal utility */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
